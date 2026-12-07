@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Padana Chemical Compounds - B2B Каталог та Конфігуратор</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+  <header class="header">
+    <div class="container header__inner">
+      <a href="#" class="logo">
+        <img src="assets/images/logo-site.webp" alt="Padana Chemical Compounds" class="logo__img" onerror="this.style.display='none'">
+        <span class="logo__text">PADANA <span>PCC</span></span>
+      </a>
+
+      <nav class="nav">
+        <a href="#configurator" class="nav__link">Smart-підбір</a>
+        <a href="#catalog" class="nav__link">Каталог</a>
+        <a href="#calculator" class="nav__link">Калькулятор</a>
+      </nav>
+
+      <div class="header__actions">
+        <div class="currency-badge" id="eurRateBadge">EUR: 44.85 ₴</div>
+        <button class="btn btn--outline" id="openCompareBtn">
+            <svg class="icon"><use href="assets/images/icons/sprite.svg#icon-scale"></use></svg>
+            <span>Порівняння</span>
+            <span class="badge-count" id="compareCount">0</span>
+        </button>
+        <button class="btn btn--primary" id="openCartBtn">
+            <span>Зразки</span>
+            <span class="badge-count" id="cartCount">0</span>
+        </button>
+        </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container hero__inner">
+      <div class="hero__content">
+        <span class="badge">B2B Портал виробника</span>
+        <h1>Полімерні компаунди для вашого виробництва</h1>
+        <p>Підбір гранул ПВХ, ТЕП, ТПР та ЕВА за технічними параметрами та онлайн-розрахунок партії в мішках по 25 кг.</p>
+        <div class="hero__btns">
+          <a href="#configurator" class="btn btn--primary btn--lg">Підібрати марку</a>
+          <a href="#catalog" class="btn btn--secondary btn--lg">Переглянути каталог</a>
+        </div>
+
+        <div class="industries">
+          <div class="industry-item">
+            <svg class="icon"><use href="assets/images/icons/sprite.svg#icon-footwear"></use></svg>
+            <span>Взуттєва</span>
+          </div>
+          <div class="industry-item">
+            <svg class="icon"><use href="assets/images/icons/sprite.svg#icon-cable"></use></svg>
+            <span>Кабельна</span>
+          </div>
+          <div class="industry-item">
+            <svg class="icon"><use href="assets/images/icons/sprite.svg#icon-construction"></use></svg>
+            <span>Будівельна</span>
+          </div>
+          <div class="industry-item">
+            <svg class="icon"><use href="assets/images/icons/sprite.svg#icon-medical"></use></svg>
+            <span>Медична</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero__media">
+            <img src="assets/images/granules-white.webp" alt="Полімерні гранули Padana" class="hero__img">
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="configurator">
+    <div class="container">
+      <div class="configurator-box">
+        <h2 class="configurator-box__title">Smart-підбір сировини за параметрами</h2>
+        <div class="configurator-grid">
+          <div class="form-group">
+            <label for="cfgIndustry">1. Галузь застосування</label>
+            <select id="cfgIndustry" class="input">
+              <option value="all">Усі галузі</option>
+              <option value="footwear">Взуттєва промисловість</option>
+              <option value="cable">Кабельна ізоляція</option>
+              <option value="construction">Будівельні профілі</option>
+              <option value="medical">Медичні вироби</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="cfgPolymer">2. Тип полімеру</label>
+            <select id="cfgPolymer" class="input">
+              <option value="all">Будь-який полімер</option>
+              <option value="PVC">PVC (ПВХ)</option>
+              <option value="TPR">TPR (Термоеластопласт)</option>
+              <option value="TPE">TPE (ТЕП)</option>
+              <option value="EVA">EVA (ЕВА)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="cfgShore">3. Твердість: <strong id="shoreValue">65</strong> Shore A</label>
+            <input type="range" id="cfgShore" min="45" max="90" value="65" step="5" class="range">
+          </div>
+
+          <button class="btn btn--primary" id="applyConfigBtn">Застосувати підбір</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Каталог + Фільтри -->
+  <section class="section" id="catalog">
+    <div class="container catalog-layout">
+      <!-- Ліва колонка фільтрів -->
+      <aside class="filters">
+        <h3>Фільтри каталогу</h3>
+        <div class="search-box">
+          <svg class="icon"><use href="assets/images/icons/sprite.svg#icon-search"></use></svg>
+          <input type="text" id="searchInput" placeholder="Пошук за назвою..." class="input">
+        </div>
+
+        <div class="filter-group">
+          <h4>Тип матеріалу</h4>
+          <label class="checkbox"><input type="checkbox" value="PVC" class="polymer-filter" checked> PVC (ПВХ)</label>
+          <label class="checkbox"><input type="checkbox" value="TPR" class="polymer-filter" checked> TPR (ТПР)</label>
+          <label class="checkbox"><input type="checkbox" value="TPE" class="polymer-filter" checked> TPE (ТЕП)</label>
+          <label class="checkbox"><input type="checkbox" value="EVA" class="polymer-filter" checked> EVA (ЕВА)</label>
+        </div>
+
+        <div class="filter-group">
+          <h4>Спецвластивості</h4>
+          <label class="checkbox"><input type="checkbox" id="frostFilter"> Морозостійкість (-35°C)</label>
+        </div>
+
+        <button class="btn btn--secondary btn--full" id="resetFiltersBtn">Скинути фільтри</button>
+      </aside>
+
+      <!-- Права колонка: сітка товарів -->
+      <div class="catalog-main">
+        <div class="catalog-header">
+          <h2>Каталог компаундів</h2>
+          <span class="catalog-count" id="resultsCount">Показано: 3 марки</span>
+        </div>
+
+        <div class="products-grid" id="productsGrid">
+          <!-- Картка 1 -->
+          <article class="card">
+            <img src="assets/images/granules-white.webp" alt="Padanaprene 65F" class="card__img">
+            <div class="card__body">
+              <div class="card__tags">
+                <span class="tag tag--polymer">TPR</span>
+                <span class="tag">Взуттєва</span>
+              </div>
+              <h3 class="card__title">Padanaprene 65F</h3>
+              <ul class="card__specs">
+                <li><span>Твердість:</span> <strong>65 Shore A</strong></li>
+                <li><span>Щільність:</span> <strong>1.05 г/см³</strong></li>
+                <li><span>Ціна за 1 кг:</span> <strong>2.40 € (107.6 ₴)</strong></li>
+              </ul>
+              <div class="card__actions">
+                <button class="btn btn--outline btn--sm">
+                  <svg class="icon"><use href="assets/images/icons/sprite.svg#icon-scale"></use></svg> Порівняти
+                </button>
+                <button class="btn btn--outline btn--sm">
+                  <svg class="icon"><use href="assets/images/icons/sprite.svg#icon-calc"></use></svg> Рахувати
+                </button>
+              </div>
+              <button class="btn btn--primary btn--full">+ Замовити зразок 25 кг</button>
+            </div>
+          </article>
+
+          <!-- Картка 2 -->
+          <article class="card">
+            <img src="assets/images/granules-black.webp" alt="Padanaplast 75C" class="card__img">
+            <div class="card__body">
+              <div class="card__tags">
+                <span class="tag tag--polymer">PVC</span>
+                <span class="tag">Кабельна</span>
+              </div>
+              <h3 class="card__title">Padanaplast 75C</h3>
+              <ul class="card__specs">
+                <li><span>Твердість:</span> <strong>75 Shore A</strong></li>
+                <li><span>Щільність:</span> <strong>1.32 г/см³</strong></li>
+                <li><span>Ціна за 1 кг:</span> <strong>1.85 € (83.0 ₴)</strong></li>
+              </ul>
+              <div class="card__actions">
+                <button class="btn btn--outline btn--sm">
+                  <svg class="icon"><use href="assets/images/icons/sprite.svg#icon-scale"></use></svg> Порівняти
+                </button>
+                <button class="btn btn--outline btn--sm">
+                  <svg class="icon"><use href="assets/images/icons/sprite.svg#icon-calc"></use></svg> Рахувати
+                </button>
+              </div>
+              <button class="btn btn--primary btn--full">+ Замовити зразок 25 кг</button>
+            </div>
+          </article>
+
+          <!-- Картка 3 -->
+          <article class="card">
+            <img src="assets/images/granules-colorful.webp" alt="Padanaplast 85P" class="card__img">
+            <div class="card__body">
+              <div class="card__tags">
+                <span class="tag tag--polymer">PVC</span>
+                <span class="tag">Будівельна</span>
+              </div>
+              <h3 class="card__title">Padanaplast 85P</h3>
+              <ul class="card__specs">
+                <li><span>Твердість:</span> <strong>85 Shore A</strong></li>
+                <li><span>Щільність:</span> <strong>1.38 г/см³</strong></li>
+                <li><span>Ціна за 1 кг:</span> <strong>1.70 € (76.2 ₴)</strong></li>
+              </ul>
+              <div class="card__actions">
+                <button class="btn btn--outline btn--sm">
+                  <svg class="icon"><use href="assets/images/icons/sprite.svg#icon-scale"></use></svg> Порівняти
+                </button>
+                <button class="btn btn--outline btn--sm">
+                  <svg class="icon"><use href="assets/images/icons/sprite.svg#icon-calc"></use></svg> Рахувати
+                </button>
+              </div>
+              <button class="btn btn--primary btn--full">+ Замовити зразок 25 кг</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- КАЛЬКУЛЯТОР ПАРТІЇ -->
+  <section class="section" id="calculator">
+    <div class="container">
+      <div class="calc-box">
+        <h2>Калькулятор виробничої партії та мішків</h2>
+        <div class="calc-grid">
+          <div class="form-group">
+            <label for="calcCompound">Марка компаунду</label>
+            <select id="calcCompound" class="input">
+              <option value="pcc-01">Padanaprene 65F (2.40 €/кг)</option>
+              <option value="pcc-02">Padanaplast 75C (1.85 €/кг)</option>
+              <option value="pcc-03">Padanaplast 85P (1.70 €/кг)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="calcWeight">Вага 1 виробу (грам)</label>
+            <input type="number" id="calcWeight" value="250" min="1" class="input">
+          </div>
+          <div class="form-group">
+            <label for="calcQty">Тираж партії (шт.)</label>
+            <input type="number" id="calcQty" value="4000" min="1" class="input">
+          </div>
+        </div>
+
+        <div class="calc-result">
+          <div>Потрібно сировини: <strong id="resKg">1 000 кг</strong></div>
+          <div>Мішків (по 25 кг): <strong id="resBags">40 шт.</strong></div>
+          <div>Орієнтовна сума: <strong id="resTotal">2 400 € / 107 640 ₴</strong></div>
+          <a href="#" id="tgOrderLink" target="_blank" class="btn btn--primary">
+            <svg class="icon"><use href="assets/images/icons/sprite.svg#icon-telegram"></use></svg>
+            Передати у Telegram-бот
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <p>© 2026 Padana Chemical Compounds (PCC). Виробництво полімерних компаундів.</p>
+      <p>Проєкт виконано в межах виробничої практики</p>
+    </div>
+  </footer>
+
+</body>
+</html>
