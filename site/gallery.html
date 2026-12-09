@@ -14,17 +14,23 @@
                 <img src="assets/images/logo-site.webp" alt="Padana Chemical Compounds" class="logo-img">
                 <span>PADANA <b>PCC</b></span>
             </a>
-    
-            <nav class="nav-menu">
+
+            <nav class="nav-menu" id="navMenu">
                 <a href="index.html#configurator" class="nav-link">Smart-підбір</a>
                 <a href="index.html#catalog" class="nav-link">Каталог</a>
                 <a href="gallery.html" class="nav-link active">Галерея виробів</a>
                 <a href="index.html#calculator" class="nav-link">Калькулятор</a>
+                <a href="contacts.html" class="nav-link">Контакти</a>
             </nav>
-    
+
             <div class="header-actions">
                 <span class="currency-badge mono">EUR: 44.85 ₴</span>
                 <a href="index.html#catalog" class="btn-primary">Підібрати сировину</a>
+                <button type="button" class="btn-ghost burger-btn" id="burgerBtn" aria-label="Меню навігації" aria-expanded="false">
+                    <svg class="icon">
+                        <use href="assets/images/icons/sprite.svg#icon-menu"></use>
+                    </svg>
+                </button>
             </div>
         </div>
     </header>
@@ -235,5 +241,6 @@
         </div>
     </footer>
 
+    <script src="assets/js/app.js"></script>
 </body>
 </html>

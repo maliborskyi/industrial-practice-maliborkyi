@@ -17,11 +17,12 @@
         <span>PADANA <b>PCC</b></span>
       </a>
   
-      <nav class="nav-menu">
+      <nav class="nav-menu" id="navMenu">
         <a href="#configurator" class="nav-link">Smart-підбір</a>
         <a href="#catalog" class="nav-link">Каталог</a>
         <a href="gallery.html" class="nav-link">Галерея виробів</a>
         <a href="#calculator" class="nav-link">Калькулятор</a>
+        <a href="contacts.html" class="nav-link">Контакти</a>
       </nav>
   
       <div class="header-actions">
@@ -36,6 +37,12 @@
         <button type="button" class="btn-primary" id="openCartBtn">
           <span>Зразки</span>
           <span class="counter" id="cartCount">0</span>
+        </button>
+        <button type="button" class="btn-ghost burger-btn" id="burgerBtn" aria-label="Меню навігації"
+          aria-expanded="false">
+          <svg class="icon">
+            <use href="assets/images/icons/sprite.svg#icon-menu"></use>
+          </svg>
         </button>
       </div>
     </div>
@@ -86,7 +93,6 @@
         <div class="configurator-box">
           <div class="configurator-header">
             <h2>Smart-підбір сировини за параметрами</h2>
-            <span class="mono">R&amp;D Лабораторія PCC</span>
           </div>
   
           <div class="configurator-grid">
@@ -122,7 +128,6 @@
         </div>
       </div>
     </section>
-  
   
     <section class="catalog-section" id="catalog">
       <div class="container catalog-container">
@@ -162,7 +167,6 @@
             <span class="muted mono" id="resultsCount">Показано: 8 марок</span>
           </div>
   
-  
           <div class="products-grid" id="productsGrid">
   
             <div class="product-card">
@@ -173,6 +177,12 @@
                 <div class="product-tags">
                   <span class="tag tag-polymer">TPR</span>
                   <span class="tag">Взуттєва</span>
+                  <button type="button" class="tag-tds-btn" data-tds="pcc-01">
+                    <svg class="icon">
+                      <use href="assets/images/icons/sprite.svg#icon-file"></use>
+                    </svg>
+                    Деталі
+                  </button>
                 </div>
                 <h3 class="product-title">Padanaprene 65F</h3>
                 <ul class="product-specs">
@@ -200,6 +210,12 @@
                 <div class="product-tags">
                   <span class="tag tag-polymer">PVC</span>
                   <span class="tag">Кабельна</span>
+                  <button type="button" class="tag-tds-btn" data-tds="pcc-02">
+                    <svg class="icon">
+                      <use href="assets/images/icons/sprite.svg#icon-file"></use>
+                    </svg>
+                      Деталі
+                  </button>
                 </div>
                 <h3 class="product-title">Padanaplast 75C</h3>
                 <ul class="product-specs">
@@ -227,6 +243,12 @@
                 <div class="product-tags">
                   <span class="tag tag-polymer">PVC</span>
                   <span class="tag">Будівельна</span>
+                  <button type="button" class="tag-tds-btn" data-tds="pcc-03">
+                    <svg class="icon">
+                      <use href="assets/images/icons/sprite.svg#icon-file"></use>
+                    </svg>
+                      Деталі
+                  </button>
                 </div>
                 <h3 class="product-title">Padanaplast 85P</h3>
                 <ul class="product-specs">
@@ -254,6 +276,12 @@
                 <div class="product-tags">
                   <span class="tag tag-polymer">PVC</span>
                   <span class="tag">Автокабелі</span>
+                  <button type="button" class="tag-tds-btn" data-tds="pcc-04">
+                    <svg class="icon">
+                      <use href="assets/images/icons/sprite.svg#icon-file"></use>
+                    </svg>
+                      Деталі
+                  </button>
                 </div>
                 <h3 class="product-title">Padanaplast 80C-Auto</h3>
                 <ul class="product-specs">
@@ -281,6 +309,12 @@
                 <div class="product-tags">
                   <span class="tag tag-polymer">PVC</span>
                   <span class="tag">Вогнестійкий</span>
+                  <button type="button" class="tag-tds-btn" data-tds="pcc-05">
+                    <svg class="icon">
+                      <use href="assets/images/icons/sprite.svg#icon-file"></use>
+                    </svg>
+                    Деталі
+                  </button>
                 </div>
                 <h3 class="product-title">Padanaplast 78C-FR</h3>
                 <ul class="product-specs">
@@ -308,6 +342,12 @@
                 <div class="product-tags">
                   <span class="tag tag-polymer">TPR</span>
                   <span class="tag">Спінений</span>
+                  <button type="button" class="tag-tds-btn" data-tds="pcc-06">
+                    <svg class="icon">
+                      <use href="assets/images/icons/sprite.svg#icon-file"></use>
+                    </svg>
+                      Деталі
+                  </button>
                 </div>
                 <h3 class="product-title">Padanaprene 55F-Foam</h3>
                 <ul class="product-specs">
@@ -335,6 +375,12 @@
                 <div class="product-tags">
                   <span class="tag tag-polymer">Rigid PVC</span>
                   <span class="tag">Профілі</span>
+                  <button type="button" class="tag-tds-btn" data-tds="pcc-07">
+                    <svg class="icon">
+                      <use href="assets/images/icons/sprite.svg#icon-file"></use>
+                    </svg>
+                      Деталі
+                  </button>
                 </div>
                 <h3 class="product-title">Padanaplast 90R-Rigid</h3>
                 <ul class="product-specs">
@@ -362,6 +408,12 @@
                 <div class="product-tags">
                   <span class="tag tag-polymer">TPE</span>
                   <span class="tag">Медична</span>
+                  <button type="button" class="tag-tds-btn" data-tds="pcc-08">
+                    <svg class="icon">
+                      <use href="assets/images/icons/sprite.svg#icon-file"></use>
+                    </svg>
+                      Деталі
+                  </button>
                 </div>
                 <h3 class="product-title">PadanaMed 65M</h3>
                 <ul class="product-specs">
@@ -380,6 +432,13 @@
                 <button type="button" class="btn-dark btn-full">+ Зразок 25 кг</button>
               </div>
             </div>
+  
+          </div>
+  
+          <div class="empty-state" id="emptyState" hidden>
+            <h3>За обраними параметрами марок не знайдено</h3>
+            <p class="muted">Спробуйте змінити твердість за Шором, обрати інший тип полімеру або скинути фільтри.</p>
+            <button type="button" class="btn-primary" id="emptyResetBtn">Скинути всі фільтри</button>
           </div>
         </div>
       </div>
@@ -394,7 +453,9 @@
               ТОВ «Падана Кемікал Компаундс» працює в Івано-Франківській області (с. Ямниця) з 1999 року за участю
               італійського капіталу та випускає пластифіковані й жорсткі ПВХ-компаунди під маркою DANVIL®.
               Виробництво оснащене італійськими екструзійними лініями, має власну R&amp;D лабораторію та контроль
-              якості сировини й готових гранул, відповідає стандартам RoHS і REACH та фасує продукцію у мішки по 25 кг.
+              якості сировини й готових гранул, відповідає стандартам RoHS і REACH, фасує продукцію у мішки по 25 кг
+              і біг-беги та виконує замовлення різної складності — від невеликих тестових партій до великих
+              промислових обсягів.
             </p>
           </div>
           <div class="about-media">
@@ -407,7 +468,7 @@
     <section class="calc-section" id="calculator">
       <div class="container">
         <div class="calc-box">
-          <h2>Калькулятор виробничої партії та мішків</h2>
+          <h2>Калькулятор виробничої партії та фасування</h2>
           <div class="calc-grid">
             <div class="form-group">
               <label for="calcCompound">Марка компаунду</label>
@@ -423,25 +484,63 @@
               </select>
             </div>
             <div class="form-group">
-              <label for="calcWeight">Вага 1 виробу (грам)</label>
+              <label for="calcWeight">Вага 1 виробу (г)</label>
               <input type="number" id="calcWeight" value="250" min="1">
             </div>
             <div class="form-group">
               <label for="calcQty">Тираж партії (шт.)</label>
               <input type="number" id="calcQty" value="4000" min="1">
             </div>
+            <div class="form-group">
+              <label for="calcPackaging">Фасування</label>
+              <select id="calcPackaging">
+                <option value="sack-25">Мішки 25 кг</option>
+                <option value="bigbag-1000">Біг-беги (1 000 кг)</option>
+              </select>
+            </div>
           </div>
-  
+
+          <div class="calc-logistics-row">
+            <div class="form-group calc-delivery-group">
+              <label for="calcDelivery">Спосіб доставки</label>
+              <select id="calcDelivery">
+                <option value="customer-transport">Власним транспортом замовника (самовивіз)</option>
+                <option value="pcc-transport">Транспортом Padana Chemical Compounds</option>
+                <option value="logistics-partners">Логістичними партнерами PCC</option>
+              </select>
+            </div>
+
+            <p class="calc-hint">
+              <strong>Логістика та тара:</strong> паперові мішки 25 кг зручні для тестових запусків і невеликих тиражів,
+              а поліпропіленові біг-беги (1 000 кг) із ПЕ-вкладишем — для серійного виробництва. Відвантаження автотранспортом
+              зі складу в с. Ямниця (Івано-Франківська обл.): самовивозом, транспортом PCC або через логістичних партнерів.
+            </p>
+          </div>
+
           <div class="calc-result">
             <div>Потрібно сировини: <strong class="mono" id="resKg">1 000 кг</strong></div>
-            <div>Мішків (по 25 кг): <strong class="mono" id="resBags">40 шт.</strong></div>
-            <div>Орієнтовна сума: <strong class="mono" id="resTotal">2 400 € / 107 640 ₴</strong></div>
-            <a href="#calculator" id="tgOrderLink" class="btn-primary">
-              <svg class="icon">
-                <use href="assets/images/icons/sprite.svg#icon-telegram"></use>
+            <div class="pack-summary">
+              <svg class="icon pack-icon" id="packIcon" aria-hidden="true">
+                <use href="assets/images/icons/sprite.svg#icon-sack-25"></use>
               </svg>
-              Передати у Telegram-бот
-            </a>
+              <span>Фасування: <strong class="mono" id="resPacks">40 мішків (по 25 кг)</strong></span>
+            </div>
+            <div>Доставка: <strong class="mono" id="resDelivery">Власним транспортом замовника</strong></div>
+            <div>Орієнтовна сума: <strong class="mono" id="resTotal">2 400 € / 107 640 ₴</strong></div>
+            <div class="calc-actions">
+              <button type="button" class="btn-outline" id="copyCalcBtn">
+                <svg class="icon">
+                  <use href="assets/images/icons/sprite.svg#icon-copy"></use>
+                </svg>
+                <span>Копіювати</span>
+              </button>
+              <a href="#calculator" id="tgOrderLink" class="btn-primary">
+                <svg class="icon">
+                  <use href="assets/images/icons/sprite.svg#icon-telegram"></use>
+                </svg>
+                Передати у Telegram-бот
+              </a>
+            </div>
           </div>
         </div>
       </div>
@@ -455,5 +554,6 @@
     </div>
   </footer>
 
+  <script src="assets/js/app.js"></script>
 </body>
 </html>
