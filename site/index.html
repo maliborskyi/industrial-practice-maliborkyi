@@ -52,11 +52,10 @@
     <section class="hero-section">
       <div class="hero-container">
         <div class="hero-content">
-          <p class="hero-subtitle">Виробництво полімерних компаундів • Івано-Франківськ</p>
-          <h1 class="hero-title">Полімерні гранули для промислової екструзії та лиття</h1>
+          <p class="hero-subtitle">Виробництво полімерних компаундів DANVIL® • с. Ямниця</p>
+          <h1 class="hero-title">ПВХ-композиції для промислової екструзії та лиття під тиском</h1>
           <p class="hero-desc">
-            Підбір компаундів ПВХ, ТПР, ТЕП та ЕВА під технічні вимоги вашої лінії та швидкий розрахунок партії у мішках
-            по 25 кг.
+            Підбір пластифікованих, жорстких, вогнестійких (Low Smoke) та медичних компаундів DANVIL® під технічні вимоги вашої лінії та швидкий розрахунок партії у мішках по 25 кг.
           </p>
   
           <div class="hero-buttons">
@@ -82,7 +81,7 @@
   
         <div class="hero-media">
           <img src="assets/images/granules-white.webp" alt="Полімерні гранули Padana Chemical Compounds" class="hero-img">
-          <p class="hero-caption mono">Сертифікація ЄС: RoHS &amp; REACH • Фасування: 25 кг</p>
+          <p class="hero-caption mono">Сертифікація ЄС: RoHS &amp; REACH • Фасування: 25 кг / 1 000 кг</p>
         </div>
       </div>
     </section>
@@ -100,27 +99,31 @@
               <label for="cfgIndustry">1. Галузь застосування</label>
               <select id="cfgIndustry">
                 <option value="all">Усі галузі</option>
+                <option value="cable">Кабелі та проводи (вкл. Low Smoke)</option>
                 <option value="footwear">Взуттєва промисловість</option>
-                <option value="cable">Кабельна ізоляція</option>
-                <option value="construction">Будівельні профілі</option>
-                <option value="medical">Медичні вироби</option>
+                <option value="construction">Будівельні профілі, водостоки, ущільнювачі</option>
+                <option value="hoses">Промислові та харчові шланги</option>
+                <option value="medical">Медичні вироби (гамма-стерилізація)</option>
+                <option value="films">Харчові та гідроізоляційні плівки</option>
               </select>
             </div>
   
             <div class="form-group">
-              <label for="cfgPolymer">2. Тип полімеру</label>
+              <label for="cfgPolymer">2. Тип композиції</label>
               <select id="cfgPolymer">
-                <option value="all">Будь-який полімер</option>
-                <option value="PVC">PVC (ПВХ)</option>
-                <option value="TPR">TPR (Термоеластопласт)</option>
-                <option value="TPE">TPE (ТЕП)</option>
-                <option value="EVA">EVA (ЕВА)</option>
+                <option value="all">Будь-який тип</option>
+                <option value="PVC">Пластифікований ПВХ</option>
+                <option value="PVC-LS">Вогнестійкий ПВХ (Low Smoke)</option>
+                <option value="Rigid-PVC">Жорсткий ПВХ (Rigid)</option>
+                <option value="PVC-Foam">Спінений ПВХ (для підошов)</option>
+                <option value="Medical-PVC">Медичний ПВХ</option>
+                <option value="PVC-Film">Гідроізоляційна ПВХ-плівка</option>
               </select>
             </div>
   
             <div class="form-group">
-              <label for="cfgShore">3. Твердість: <strong class="mono" id="shoreValue">65</strong> Shore A</label>
-              <input type="range" id="cfgShore" min="45" max="90" value="65" step="5">
+              <label for="cfgShore">3. Твердість: <strong class="mono" id="shoreValue">75</strong> Shore A</label>
+              <input type="range" id="cfgShore" min="50" max="90" value="75" step="5">
             </div>
   
             <button type="button" class="btn-primary" id="applyConfigBtn">Застосувати підбір</button>
@@ -138,24 +141,22 @@
             <svg class="icon">
               <use href="assets/images/icons/sprite.svg#icon-search"></use>
             </svg>
-            <input type="text" id="searchInput" placeholder="Пошук за маркою...">
+            <input type="text" id="searchInput" placeholder="Пошук за маркою DANVIL®...">
           </div>
   
           <div class="filter-group">
-            <h4>Тип матеріалу</h4>
-            <label class="checkbox-label"><input type="checkbox" value="PVC" class="polymer-filter" checked> PVC
-              (ПВХ)</label>
-            <label class="checkbox-label"><input type="checkbox" value="TPR" class="polymer-filter" checked> TPR
-              (ТПР)</label>
-            <label class="checkbox-label"><input type="checkbox" value="TPE" class="polymer-filter" checked> TPE
-              (ТЕП)</label>
-            <label class="checkbox-label"><input type="checkbox" value="EVA" class="polymer-filter" checked> EVA
-              (ЕВА)</label>
+            <h4>Тип композиції</h4>
+            <label class="checkbox-label"><input type="checkbox" value="PVC" class="polymer-filter" checked> Пластифікований ПВХ</label>
+            <label class="checkbox-label"><input type="checkbox" value="PVC-LS" class="polymer-filter" checked> Вогнестійкий (Low Smoke)</label>
+            <label class="checkbox-label"><input type="checkbox" value="Rigid-PVC" class="polymer-filter" checked> Жорсткий ПВХ (Rigid)</label>
+            <label class="checkbox-label"><input type="checkbox" value="PVC-Foam" class="polymer-filter" checked> Спінений ПВХ</label>
+            <label class="checkbox-label"><input type="checkbox" value="Medical-PVC" class="polymer-filter" checked> Медичний ПВХ</label>
+            <label class="checkbox-label"><input type="checkbox" value="PVC-Film" class="polymer-filter" checked> Гідроізоляційні плівки</label>
           </div>
   
           <div class="filter-group">
             <h4>Спецвластивості</h4>
-            <label class="checkbox-label"><input type="checkbox" id="frostFilter"> Морозостійкість (-35°C)</label>
+            <label class="checkbox-label"><input type="checkbox" id="frostFilter"> Морозостійкість (до -40°C)</label>
           </div>
   
           <button type="button" class="btn-outline btn-full" id="resetFiltersBtn">Скинути фільтри</button>
@@ -163,281 +164,15 @@
   
         <div class="catalog-main">
           <div class="catalog-header">
-            <h2>Каталог компаундів</h2>
-            <span class="muted mono" id="resultsCount">Показано: 8 марок</span>
+            <h2>Каталог компаундів DANVIL®</h2>
+            <span class="muted mono" id="resultsCount">Показано: 24 марки</span>
           </div>
   
-          <div class="products-grid" id="productsGrid">
-  
-            <div class="product-card">
-              <div class="product-img-wrap">
-                <img src="assets/images/granules-white.webp" alt="Padanaprene 65F" class="product-img">
-              </div>
-              <div class="product-info">
-                <div class="product-tags">
-                  <span class="tag tag-polymer">TPR</span>
-                  <span class="tag">Взуттєва</span>
-                  <button type="button" class="tag-tds-btn" data-tds="pcc-01">
-                    <svg class="icon">
-                      <use href="assets/images/icons/sprite.svg#icon-file"></use>
-                    </svg>
-                    Деталі
-                  </button>
-                </div>
-                <h3 class="product-title">Padanaprene 65F</h3>
-                <ul class="product-specs">
-                  <li><span>Твердість</span> <strong class="mono">65 Shore A</strong></li>
-                  <li><span>Щільність</span> <strong class="mono">1.05 г/см³</strong></li>
-                  <li><span>Ціна за 1 кг</span> <strong class="mono">2.40 € / 107.6 ₴</strong></li>
-                </ul>
-                <div class="card-actions">
-                  <button type="button" class="btn-outline btn-sm"><svg class="icon">
-                      <use href="assets/images/icons/sprite.svg#icon-scale"></use>
-                    </svg> Порівняти</button>
-                  <button type="button" class="btn-outline btn-sm"><svg class="icon">
-                      <use href="assets/images/icons/sprite.svg#icon-calc"></use>
-                    </svg> Рахувати</button>
-                </div>
-                <button type="button" class="btn-dark btn-full">+ Зразок 25 кг</button>
-              </div>
-            </div>
-  
-            <div class="product-card">
-              <div class="product-img-wrap">
-                <img src="assets/images/granules-black.webp" alt="Padanaplast 75C" class="product-img">
-              </div>
-              <div class="product-info">
-                <div class="product-tags">
-                  <span class="tag tag-polymer">PVC</span>
-                  <span class="tag">Кабельна</span>
-                  <button type="button" class="tag-tds-btn" data-tds="pcc-02">
-                    <svg class="icon">
-                      <use href="assets/images/icons/sprite.svg#icon-file"></use>
-                    </svg>
-                      Деталі
-                  </button>
-                </div>
-                <h3 class="product-title">Padanaplast 75C</h3>
-                <ul class="product-specs">
-                  <li><span>Твердість</span> <strong class="mono">75 Shore A</strong></li>
-                  <li><span>Щільність</span> <strong class="mono">1.32 г/см³</strong></li>
-                  <li><span>Ціна за 1 кг</span> <strong class="mono">1.85 € / 83.0 ₴</strong></li>
-                </ul>
-                <div class="card-actions">
-                  <button type="button" class="btn-outline btn-sm"><svg class="icon">
-                      <use href="assets/images/icons/sprite.svg#icon-scale"></use>
-                    </svg> Порівняти</button>
-                  <button type="button" class="btn-outline btn-sm"><svg class="icon">
-                      <use href="assets/images/icons/sprite.svg#icon-calc"></use>
-                    </svg> Рахувати</button>
-                </div>
-                <button type="button" class="btn-dark btn-full">+ Зразок 25 кг</button>
-              </div>
-            </div>
-  
-            <div class="product-card">
-              <div class="product-img-wrap">
-                <img src="assets/images/granules-colorful.webp" alt="Padanaplast 85P" class="product-img">
-              </div>
-              <div class="product-info">
-                <div class="product-tags">
-                  <span class="tag tag-polymer">PVC</span>
-                  <span class="tag">Будівельна</span>
-                  <button type="button" class="tag-tds-btn" data-tds="pcc-03">
-                    <svg class="icon">
-                      <use href="assets/images/icons/sprite.svg#icon-file"></use>
-                    </svg>
-                      Деталі
-                  </button>
-                </div>
-                <h3 class="product-title">Padanaplast 85P</h3>
-                <ul class="product-specs">
-                  <li><span>Твердість</span> <strong class="mono">85 Shore A</strong></li>
-                  <li><span>Щільність</span> <strong class="mono">1.38 г/см³</strong></li>
-                  <li><span>Ціна за 1 кг</span> <strong class="mono">1.70 € / 76.2 ₴</strong></li>
-                </ul>
-                <div class="card-actions">
-                  <button type="button" class="btn-outline btn-sm"><svg class="icon">
-                      <use href="assets/images/icons/sprite.svg#icon-scale"></use>
-                    </svg> Порівняти</button>
-                  <button type="button" class="btn-outline btn-sm"><svg class="icon">
-                      <use href="assets/images/icons/sprite.svg#icon-calc"></use>
-                    </svg> Рахувати</button>
-                </div>
-                <button type="button" class="btn-dark btn-full">+ Зразок 25 кг</button>
-              </div>
-            </div>
-  
-            <div class="product-card">
-              <div class="product-img-wrap">
-                <img src="assets/images/granules-blue.webp" alt="Padanaplast 80C-Auto" class="product-img">
-              </div>
-              <div class="product-info">
-                <div class="product-tags">
-                  <span class="tag tag-polymer">PVC</span>
-                  <span class="tag">Автокабелі</span>
-                  <button type="button" class="tag-tds-btn" data-tds="pcc-04">
-                    <svg class="icon">
-                      <use href="assets/images/icons/sprite.svg#icon-file"></use>
-                    </svg>
-                      Деталі
-                  </button>
-                </div>
-                <h3 class="product-title">Padanaplast 80C-Auto</h3>
-                <ul class="product-specs">
-                  <li><span>Твердість</span> <strong class="mono">80 Shore A</strong></li>
-                  <li><span>Щільність</span> <strong class="mono">1.35 г/см³</strong></li>
-                  <li><span>Ціна за 1 кг</span> <strong class="mono">2.15 € / 96.4 ₴</strong></li>
-                </ul>
-                <div class="card-actions">
-                  <button type="button" class="btn-outline btn-sm"><svg class="icon">
-                      <use href="assets/images/icons/sprite.svg#icon-scale"></use>
-                    </svg> Порівняти</button>
-                  <button type="button" class="btn-outline btn-sm"><svg class="icon">
-                      <use href="assets/images/icons/sprite.svg#icon-calc"></use>
-                    </svg> Рахувати</button>
-                </div>
-                <button type="button" class="btn-dark btn-full">+ Зразок 25 кг</button>
-              </div>
-            </div>
-  
-            <div class="product-card">
-              <div class="product-img-wrap">
-                <img src="assets/images/granules-green.webp" alt="Padanaplast 78C-FR" class="product-img">
-              </div>
-              <div class="product-info">
-                <div class="product-tags">
-                  <span class="tag tag-polymer">PVC</span>
-                  <span class="tag">Вогнестійкий</span>
-                  <button type="button" class="tag-tds-btn" data-tds="pcc-05">
-                    <svg class="icon">
-                      <use href="assets/images/icons/sprite.svg#icon-file"></use>
-                    </svg>
-                    Деталі
-                  </button>
-                </div>
-                <h3 class="product-title">Padanaplast 78C-FR</h3>
-                <ul class="product-specs">
-                  <li><span>Твердість</span> <strong class="mono">78 Shore A</strong></li>
-                  <li><span>Щільність</span> <strong class="mono">1.44 г/см³</strong></li>
-                  <li><span>Ціна за 1 кг</span> <strong class="mono">2.35 € / 105.4 ₴</strong></li>
-                </ul>
-                <div class="card-actions">
-                  <button type="button" class="btn-outline btn-sm"><svg class="icon">
-                      <use href="assets/images/icons/sprite.svg#icon-scale"></use>
-                    </svg> Порівняти</button>
-                  <button type="button" class="btn-outline btn-sm"><svg class="icon">
-                      <use href="assets/images/icons/sprite.svg#icon-calc"></use>
-                    </svg> Рахувати</button>
-                </div>
-                <button type="button" class="btn-dark btn-full">+ Зразок 25 кг</button>
-              </div>
-            </div>
-  
-            <div class="product-card">
-              <div class="product-img-wrap">
-                <img src="assets/images/granules-foamed.webp" alt="Padanaprene 55F-Foam" class="product-img">
-              </div>
-              <div class="product-info">
-                <div class="product-tags">
-                  <span class="tag tag-polymer">TPR</span>
-                  <span class="tag">Спінений</span>
-                  <button type="button" class="tag-tds-btn" data-tds="pcc-06">
-                    <svg class="icon">
-                      <use href="assets/images/icons/sprite.svg#icon-file"></use>
-                    </svg>
-                      Деталі
-                  </button>
-                </div>
-                <h3 class="product-title">Padanaprene 55F-Foam</h3>
-                <ul class="product-specs">
-                  <li><span>Твердість</span> <strong class="mono">55 Shore A</strong></li>
-                  <li><span>Щільність</span> <strong class="mono">0.92 г/см³</strong></li>
-                  <li><span>Ціна за 1 кг</span> <strong class="mono">2.55 € / 114.4 ₴</strong></li>
-                </ul>
-                <div class="card-actions">
-                  <button type="button" class="btn-outline btn-sm"><svg class="icon">
-                      <use href="assets/images/icons/sprite.svg#icon-scale"></use>
-                    </svg> Порівняти</button>
-                  <button type="button" class="btn-outline btn-sm"><svg class="icon">
-                      <use href="assets/images/icons/sprite.svg#icon-calc"></use>
-                    </svg> Рахувати</button>
-                </div>
-                <button type="button" class="btn-dark btn-full">+ Зразок 25 кг</button>
-              </div>
-            </div>
-  
-            <div class="product-card">
-              <div class="product-img-wrap">
-                <img src="assets/images/granules-gray.webp" alt="Padanaplast 90R-Rigid" class="product-img">
-              </div>
-              <div class="product-info">
-                <div class="product-tags">
-                  <span class="tag tag-polymer">Rigid PVC</span>
-                  <span class="tag">Профілі</span>
-                  <button type="button" class="tag-tds-btn" data-tds="pcc-07">
-                    <svg class="icon">
-                      <use href="assets/images/icons/sprite.svg#icon-file"></use>
-                    </svg>
-                      Деталі
-                  </button>
-                </div>
-                <h3 class="product-title">Padanaplast 90R-Rigid</h3>
-                <ul class="product-specs">
-                  <li><span>Твердість</span> <strong class="mono">90 Shore A</strong></li>
-                  <li><span>Щільність</span> <strong class="mono">1.42 г/см³</strong></li>
-                  <li><span>Ціна за 1 кг</span> <strong class="mono">1.75 € / 78.5 ₴</strong></li>
-                </ul>
-                <div class="card-actions">
-                  <button type="button" class="btn-outline btn-sm"><svg class="icon">
-                      <use href="assets/images/icons/sprite.svg#icon-scale"></use>
-                    </svg> Порівняти</button>
-                  <button type="button" class="btn-outline btn-sm"><svg class="icon">
-                      <use href="assets/images/icons/sprite.svg#icon-calc"></use>
-                    </svg> Рахувати</button>
-                </div>
-                <button type="button" class="btn-dark btn-full">+ Зразок 25 кг</button>
-              </div>
-            </div>
-  
-            <div class="product-card">
-              <div class="product-img-wrap">
-                <img src="assets/images/granules-medical.webp" alt="PadanaMed 65M" class="product-img">
-              </div>
-              <div class="product-info">
-                <div class="product-tags">
-                  <span class="tag tag-polymer">TPE</span>
-                  <span class="tag">Медична</span>
-                  <button type="button" class="tag-tds-btn" data-tds="pcc-08">
-                    <svg class="icon">
-                      <use href="assets/images/icons/sprite.svg#icon-file"></use>
-                    </svg>
-                      Деталі
-                  </button>
-                </div>
-                <h3 class="product-title">PadanaMed 65M</h3>
-                <ul class="product-specs">
-                  <li><span>Твердість</span> <strong class="mono">65 Shore A</strong></li>
-                  <li><span>Щільність</span> <strong class="mono">1.12 г/см³</strong></li>
-                  <li><span>Ціна за 1 кг</span> <strong class="mono">3.10 € / 139.0 ₴</strong></li>
-                </ul>
-                <div class="card-actions">
-                  <button type="button" class="btn-outline btn-sm"><svg class="icon">
-                      <use href="assets/images/icons/sprite.svg#icon-scale"></use>
-                    </svg> Порівняти</button>
-                  <button type="button" class="btn-outline btn-sm"><svg class="icon">
-                      <use href="assets/images/icons/sprite.svg#icon-calc"></use>
-                    </svg> Рахувати</button>
-                </div>
-                <button type="button" class="btn-dark btn-full">+ Зразок 25 кг</button>
-              </div>
-            </div>
-  
-          </div>
+          <div class="products-grid" id="productsGrid"></div>
   
           <div class="empty-state" id="emptyState" hidden>
             <h3>За обраними параметрами марок не знайдено</h3>
-            <p class="muted">Спробуйте змінити твердість за Шором, обрати інший тип полімеру або скинути фільтри.</p>
+            <p class="muted">Спробуйте змінити твердість за Шором, обрати інший тип композиції або скинути фільтри.</p>
             <button type="button" class="btn-primary" id="emptyResetBtn">Скинути всі фільтри</button>
           </div>
         </div>
@@ -450,16 +185,14 @@
           <div class="about-text">
             <h2>Про виробництво</h2>
             <p>
-              ТОВ «Падана Кемікал Компаундс» працює в Івано-Франківській області (с. Ямниця) з 1999 року за участю
-              італійського капіталу та випускає пластифіковані й жорсткі ПВХ-компаунди під маркою DANVIL®.
-              Виробництво оснащене італійськими екструзійними лініями, має власну R&amp;D лабораторію та контроль
-              якості сировини й готових гранул, відповідає стандартам RoHS і REACH, фасує продукцію у мішки по 25 кг
-              і біг-беги та виконує замовлення різної складності — від невеликих тестових партій до великих
-              промислових обсягів.
+              ТОВ «Падана Кемікал Компаундс» працює в Івано-Франківській області (с. Ямниця, вул. Галицька, 58А) з 1999 року за участю
+              італійського капіталу та випускає пластифіковані й жорсткі ПВХ-компаунди під маркою DANVIL®, а також постачає
+              італійські гідроізоляційні ПВХ-плівки «Чорний Стандарт» та «Агрілак». Виробництво має власну R&amp;D лабораторію,
+              відповідає стандартам RoHS і REACH, фасує продукцію у мішки по 25 кг і біг-беги.
             </p>
           </div>
           <div class="about-media">
-            <img src="assets/images/factory-image.webp" alt="Резервуар Padana Chemical Compounds" class="about-img">
+            <img src="assets/images/factory-image.webp" alt="Виробництво Padana Chemical Compounds" class="about-img">
           </div>
         </div>
       </div>
@@ -472,16 +205,7 @@
           <div class="calc-grid">
             <div class="form-group">
               <label for="calcCompound">Марка компаунду</label>
-              <select id="calcCompound">
-                <option value="pcc-01">Padanaprene 65F (2.40 €/кг)</option>
-                <option value="pcc-02">Padanaplast 75C (1.85 €/кг)</option>
-                <option value="pcc-03">Padanaplast 85P (1.70 €/кг)</option>
-                <option value="pcc-04">Padanaplast 80C-Auto (2.15 €/кг)</option>
-                <option value="pcc-05">Padanaplast 78C-FR (2.35 €/кг)</option>
-                <option value="pcc-06">Padanaprene 55F-Foam (2.55 €/кг)</option>
-                <option value="pcc-07">Padanaplast 90R-Rigid (1.75 €/кг)</option>
-                <option value="pcc-08">PadanaMed 65M (3.10 €/кг)</option>
-              </select>
+              <select id="calcCompound"></select>
             </div>
             <div class="form-group">
               <label for="calcWeight">Вага 1 виробу (г)</label>
@@ -504,7 +228,7 @@
             <div class="form-group calc-delivery-group">
               <label for="calcDelivery">Спосіб доставки</label>
               <select id="calcDelivery">
-                <option value="customer-transport">Власним транспортом замовника (самовивіз)</option>
+                <option value="customer-transport">Самовивіз (транспорт замовника)</option>
                 <option value="pcc-transport">Транспортом Padana Chemical Compounds</option>
                 <option value="logistics-partners">Логістичними партнерами PCC</option>
               </select>
@@ -513,7 +237,7 @@
             <p class="calc-hint">
               <strong>Логістика та тара:</strong> паперові мішки 25 кг зручні для тестових запусків і невеликих тиражів,
               а поліпропіленові біг-беги (1 000 кг) із ПЕ-вкладишем — для серійного виробництва. Відвантаження автотранспортом
-              зі складу в с. Ямниця (Івано-Франківська обл.): самовивозом, транспортом PCC або через логістичних партнерів.
+              зі складу в с. Ямниця (вул. Галицька, 58А): самовивозом, транспортом PCC або через логістичних партнерів.
             </p>
           </div>
 
@@ -525,8 +249,8 @@
               </svg>
               <span>Фасування: <strong class="mono" id="resPacks">40 мішків (по 25 кг)</strong></span>
             </div>
-            <div>Доставка: <strong class="mono" id="resDelivery">Власним транспортом замовника</strong></div>
-            <div>Орієнтовна сума: <strong class="mono" id="resTotal">2 400 € / 107 640 ₴</strong></div>
+            <div>Доставка: <strong class="mono" id="resDelivery">Самовивіз</strong></div>
+            <div>Орієнтовна сума: <strong class="mono" id="resTotal">1 850 € / 82 973 ₴</strong></div>
             <div class="calc-actions">
               <button type="button" class="btn-outline" id="copyCalcBtn">
                 <svg class="icon">
@@ -550,7 +274,7 @@
   <footer class="main-footer">
     <div class="footer-container">
       <span class="footer-logo">PADANA <b>PCC</b></span>
-      <p class="copyright">© 2026 Padana Chemical Compounds (PCC). Виробництво полімерних компаундів.</p>
+      <p class="copyright">© 2026 ТОВ «Падана Кемікал Компаундс» (PCC). с. Ямниця, вул. Галицька, 58А.</p>
     </div>
   </footer>
 
