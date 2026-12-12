@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: padana-pcc-bot
+    runtime: python
+    plan: free
+    buildCommand: pip install -r bot/requirements.txt
+    startCommand: python bot/bot.py
+    envVars:
+      - key: BOT_TOKEN
+        sync: false

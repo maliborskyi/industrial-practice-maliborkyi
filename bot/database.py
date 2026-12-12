@@ -1,6 +1,6 @@
 import sqlite3
-from pathlib import Path
 from datetime import datetime
+from pathlib import Path
 
 DB_PATH = Path(__file__).resolve().parent / "orders.db"
 
@@ -71,15 +71,19 @@ def get_order_by_id(order_id: int) -> tuple | None:
         return cursor.fetchone()
 
 
-def get_recent_orders(limit: int = 10) -> list[tuple]:
+def update_order_phone(order_id: int, user_id: int, new_phone: str) -> bool:
     with sqlite3.connect(DB_PATH) as conn:
         cursor = conn.execute(
-            """
-            SELECT id, username, company, phone, order_type, details, total_summary, created_at
-            FROM orders
-            ORDER BY id DESC
-            LIMIT ?
-            """,
-            (limit,),
+            "UPDATE orders SET phone = ? WHERE id = ? AND user_id = ?",
+            (new_phone, order_id, user_id),
         )
-        return cursor.fetchall()
+        return cursor.rowcount > 0
+
+
+def delete_order(order_id: int, user_id: int) -> bool:
+    with sqlite3.connect(DB_PATH) as conn:
+        cursor = conn.execute(
+            "DELETE FROM orders WHERE id = ? AND user_id = ?",
+            (order_id, user_id),
+        )
+        return cursor.rowcount > 0

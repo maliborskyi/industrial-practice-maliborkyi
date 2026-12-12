@@ -7,8 +7,9 @@ import re
 from pathlib import Path
 
 import aiohttp
+from aiohttp import web
 from aiogram import Bot, Dispatcher, F, Router
-from aiogram.filters import Command, CommandStart
+from aiogram.filters import CommandStart
 from aiogram.filters.command import CommandObject
 from aiogram.fsm.context import FSMContext
 from aiogram.fsm.state import State, StatesGroup
@@ -23,12 +24,18 @@ from aiogram.types import (
 )
 from dotenv import load_dotenv
 
-from database import add_order, get_order_by_id, get_recent_orders, get_user_orders, init_db
+from database import (
+    add_order,
+    delete_order,
+    get_order_by_id,
+    get_user_orders,
+    init_db,
+    update_order_phone,
+)
 
 load_dotenv()
 
 BOT_TOKEN = os.getenv("BOT_TOKEN", "")
-ADMIN_ID = int(os.getenv("ADMIN_ID", "0"))
 FALLBACK_EUR_RATE = 44.85
 PAGE_SIZE = 8
 
@@ -62,18 +69,16 @@ def compound_btn_text(item: dict) -> str:
     return f"{emoji} {item['name']} ({item['shoreA']} Shore A)"
 
 
-DELIVERY_LABELS = {
-    "customer-transport": "Самовивіз (транспорт замовника)",
-    "pcc-transport": "Транспортом Padana Chemical Compounds",
-    "logistics-partners": "Логістичними партнерами PCC",
-}
-
 router = Router()
 
 
 class OrderForm(StatesGroup):
     waiting_company = State()
     waiting_phone = State()
+
+
+class EditOrderForm(StatesGroup):
+    waiting_new_phone = State()
 
 
 class CalcForm(StatesGroup):
@@ -287,7 +292,7 @@ async def cmd_start(message: Message, command: CommandObject, state: FSMContext)
                 f"<b>Тип:</b> {order_type}\n"
                 f"<b>Склад:</b> {details}\n"
                 f"<b>Орієнтовна сума:</b> {summary}\n\n"
-                f"Натисніть кнопку нижче, щоб передати заявку менеджеру:",
+                f"Натисніть кнопку нижче, щоб підтвердити заявку:",
                 reply_markup=kb,
                 parse_mode="HTML",
             )
@@ -651,7 +656,7 @@ async def send_tds_pdf(callback: CallbackQuery) -> None:
     await callback.answer("TDS сформовано")
 
 
-# 4. Інформаційні розділи меню
+# 4. Мої заявки (CRUD: перегляд, повтор, зміна телефону, видалення) та довідкові розділи
 @router.message(F.text == "📦 Мої заявки")
 async def show_my_orders(message: Message, state: FSMContext) -> None:
     await state.clear()
@@ -669,7 +674,9 @@ async def show_my_orders(message: Message, state: FSMContext) -> None:
             f"   Сума: <code>{summary}</code>"
         )
         buttons.append([
-            InlineKeyboardButton(text=f"🔄 Повторити заявку №{oid}", callback_data=f"repeat_order:{oid}")
+            InlineKeyboardButton(text=f"🔄 Повторити №{oid}", callback_data=f"repeat_order:{oid}"),
+            InlineKeyboardButton(text=f"✏️ Тел. №{oid}", callback_data=f"edit_phone:{oid}"),
+            InlineKeyboardButton(text=f"🗑 Скасувати №{oid}", callback_data=f"del_order:{oid}"),
         ])
 
     await message.answer(
@@ -678,8 +685,68 @@ async def show_my_orders(message: Message, state: FSMContext) -> None:
         parse_mode="HTML",
     )
 
+
+@router.callback_query(F.data.startswith("edit_phone:"))
+async def start_edit_order_phone(callback: CallbackQuery, state: FSMContext) -> None:
+    oid_raw = callback.data.split(":", 1)[1]
+    if not oid_raw.isdigit():
+        await callback.answer("Некоректний номер заявки", show_alert=True)
+        return
+
+    row = get_order_by_id(int(oid_raw))
+    if not row or row[1] != callback.from_user.id:
+        await callback.answer("Заявку не знайдено", show_alert=True)
+        return
+
+    await state.set_state(EditOrderForm.waiting_new_phone)
+    await state.update_data(edit_order_id=int(oid_raw))
+    await callback.message.answer(
+        f"✏️ Введіть новий номер телефону для <b>заявки №{oid_raw}</b> (наприклад, <code>+380671234567</code>):",
+        parse_mode="HTML",
+    )
+    await callback.answer()
+
+
+@router.message(EditOrderForm.waiting_new_phone)
+async def finish_edit_order_phone(message: Message, state: FSMContext) -> None:
+    new_phone = (message.text or "").strip()
+    if len(re.sub(r"\D", "", new_phone)) < 9:
+        await message.answer("Введіть коректний номер телефону (мінімум 9 цифр):")
+        return
+
+    data = await state.get_data()
+    oid = int(data["edit_order_id"])
+    updated = update_order_phone(oid, message.from_user.id, new_phone)
+    await state.clear()
+
+    if not updated:
+        await message.answer("Не вдалося оновити заявку. Перевірте розділ «📦 Мої заявки».")
+        return
+
+    await message.answer(
+        f"✅ Номер телефону у <b>заявці №{oid}</b> оновлено на <code>{new_phone}</code>.",
+        parse_mode="HTML",
+    )
+
+
+@router.callback_query(F.data.startswith("del_order:"))
+async def delete_user_order(callback: CallbackQuery) -> None:
+    oid_raw = callback.data.split(":", 1)[1]
+    if not oid_raw.isdigit():
+        await callback.answer("Некоректний номер заявки", show_alert=True)
+        return
+
+    oid = int(oid_raw)
+    if not delete_order(oid, callback.from_user.id):
+        await callback.answer("Заявку вже видалено або не знайдено", show_alert=True)
+        return
+
+    await callback.message.answer(f"🗑 Заявку <b>№{oid}</b> скасовано та видалено.", parse_mode="HTML")
+    await callback.answer("Заявку видалено")
+
+
 @router.callback_query(F.data.startswith("repeat_order:"))
-async def repeat_existing_order(callback: CallbackQuery, bot: Bot) -> None:
+async def repeat_existing_order(callback: CallbackQuery) -> None:
     oid_raw = callback.data.split(":", 1)[1]
     if not oid_raw.isdigit():
         await callback.answer("Некоректний номер заявки", show_alert=True)
@@ -707,51 +774,19 @@ async def repeat_existing_order(callback: CallbackQuery, bot: Bot) -> None:
         f"• <b>Телефон:</b> {phone}\n"
         f"• <b>Склад:</b> {details}\n"
         f"• <b>Орієнтовна сума:</b> {total_summary}\n\n"
-        f"Менеджер B2B-відділу вже отримав сповіщення.",
+        f"Менеджер B2B-відділу зв'яжеться з вами найближчим часом.",
         parse_mode="HTML",
     )
     await callback.answer("Заявку продубльовано")
 
-    if ADMIN_ID:
-        try:
-            await bot.send_message(
-                ADMIN_ID,
-                f"🔁 <b>Повторна B2B-заявка №{new_id}</b> (на основі №{oid_raw})\n"
-                f"<b>Клієнт:</b> {company} ({phone})\n"
-                f"<b>Деталі:</b> {details}\n"
-                f"<b>Сума:</b> {total_summary}",
-                parse_mode="HTML",
-            )
-        except Exception:
-            pass
-
-
-@router.message(Command("orders"))
-async def cmd_admin_orders(message: Message) -> None:
-    if not ADMIN_ID or message.from_user.id != ADMIN_ID:
-        return
-
-    rows = get_recent_orders(10)
-    if not rows:
-        await message.answer("У базі даних orders.db ще немає заявок.")
-        return
-
-    blocks = ["📋 <b>Останні заявки з бази SQLite (orders.db):</b>\n"]
-    for oid, username, company, phone, otype, details, summary, created_at in rows:
-        blocks.append(
-            f"🔹 <b>№{oid}</b> ({created_at}) — <b>{company}</b> ({phone}, @{username})\n"
-            f"   {otype}: {details}\n"
-            f"   Сума: <code>{summary}</code>"
-        )
-    await message.answer("\n".join(blocks), parse_mode="HTML")
 
 @router.message(F.text == "💶 Курс EUR (НБУ)")
 async def show_eur_rate(message: Message, state: FSMContext) -> None:
     await state.clear()
-    rate = await get_nbu_eur_rate()
+    eur_rate = await get_nbu_eur_rate()
     await message.answer(
-        f"💶 <b>Офіційний курс НБУ:</b> <code>1 EUR = {rate:.2f} ₴</code>\n\n"
-        f"<i>Оплата партій здійснюється за безготівковим розрахунком із ПДВ за курсом НБУ на день оплати.</i>",
+        f"💶 <b>Офіційний курс EUR (НБУ):</b> <code>{eur_rate:.2f} ₴</code>\n\n"
+        f"Використовується для автоматичного перерахунку вартості компаундів DANVIL® у гривні.",
         parse_mode="HTML",
     )
 
@@ -829,16 +864,21 @@ async def process_company(message: Message, state: FSMContext) -> None:
         one_time_keyboard=True,
     )
     await message.answer(
-        "Введіть контактний номер телефону або натисніть кнопку нижче:",
+        "Введіть контактний номер телефону (наприклад, <code>+380671234567</code>) "
+        "або натисніть кнопку нижче:",
         reply_markup=phone_kb,
+        parse_mode="HTML",
     )
 
 
 @router.message(OrderForm.waiting_phone)
-async def process_phone(message: Message, state: FSMContext, bot: Bot) -> None:
+async def process_phone(message: Message, state: FSMContext) -> None:
     phone = message.contact.phone_number if message.contact else (message.text or "").strip()
-    if len(phone) < 7:
-        await message.answer("Введіть коректний номер телефону (наприклад, +380...):")
+    if len(re.sub(r"\D", "", phone)) < 9:
+        await message.answer(
+            "Введіть коректний номер телефону (наприклад, <code>+380671234567</code>):",
+            parse_mode="HTML",
+        )
         return
 
     data = await state.get_data()
@@ -864,20 +904,6 @@ async def process_phone(message: Message, state: FSMContext, bot: Bot) -> None:
         f"Менеджер відділу B2B-продажів зв'яжеться з вами найближчим часом."
     )
     await message.answer(confirmation, reply_markup=main_menu_kb(), parse_mode="HTML")
-
-    if ADMIN_ID:
-        try:
-            await bot.send_message(
-                ADMIN_ID,
-                f"🔔 <b>Нова B2B-заявка №{order_id}</b> (@{message.from_user.username or 'немає'})\n"
-                f"<b>Клієнт:</b> {data['company']} ({phone})\n"
-                f"<b>Тип:</b> {data['order_type']}\n"
-                f"<b>Деталі:</b> {data['details']}\n"
-                f"<b>Сума:</b> {data['total_summary']}",
-                parse_mode="HTML",
-            )
-        except Exception:
-            pass
 
 
 # 6. Розумний текстовий пошук по каталогу
@@ -940,12 +966,23 @@ async def search_compounds_by_text(message: Message) -> None:
     )
 
 
+async def start_health_server() -> None:
+    app = web.Application()
+    app.router.add_get("/", lambda _: web.Response(text="Padana PCC Bot is running"))
+    runner = web.AppRunner(app)
+    await runner.setup()
+    port = int(os.getenv("PORT", "10000"))
+    site = web.TCPSite(runner, "0.0.0.0", port)
+    await site.start()
+
+
 async def main() -> None:
     logging.basicConfig(level=logging.INFO)
     if not BOT_TOKEN:
         raise RuntimeError("Не вказано BOT_TOKEN у файлі bot/.env")
 
     init_db()
+    await start_health_server()
     bot = Bot(token=BOT_TOKEN)
     dp = Dispatcher()
     dp.include_router(router)
