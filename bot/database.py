@@ -56,3 +56,30 @@ def get_user_orders(user_id: int, limit: int = 5) -> list[tuple]:
             (user_id, limit),
         )
         return cursor.fetchall()
+
+
+def get_order_by_id(order_id: int) -> tuple | None:
+    with sqlite3.connect(DB_PATH) as conn:
+        cursor = conn.execute(
+            """
+            SELECT id, user_id, username, company, phone, order_type, details, total_summary, created_at
+            FROM orders
+            WHERE id = ?
+            """,
+            (order_id,),
+        )
+        return cursor.fetchone()
+
+
+def get_recent_orders(limit: int = 10) -> list[tuple]:
+    with sqlite3.connect(DB_PATH) as conn:
+        cursor = conn.execute(
+            """
+            SELECT id, username, company, phone, order_type, details, total_summary, created_at
+            FROM orders
+            ORDER BY id DESC
+            LIMIT ?
+            """,
+            (limit,),
+        )
+        return cursor.fetchall()

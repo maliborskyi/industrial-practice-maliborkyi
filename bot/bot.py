@@ -3,11 +3,12 @@ import json
 import logging
 import math
 import os
+import re
 from pathlib import Path
 
 import aiohttp
 from aiogram import Bot, Dispatcher, F, Router
-from aiogram.filters import CommandStart
+from aiogram.filters import Command, CommandStart
 from aiogram.filters.command import CommandObject
 from aiogram.fsm.context import FSMContext
 from aiogram.fsm.state import State, StatesGroup
@@ -22,7 +23,7 @@ from aiogram.types import (
 )
 from dotenv import load_dotenv
 
-from database import add_order, get_user_orders, init_db
+from database import add_order, get_order_by_id, get_recent_orders, get_user_orders, init_db
 
 load_dotenv()
 
@@ -329,7 +330,7 @@ async def show_industry_compounds(callback: CallbackQuery) -> None:
         [InlineKeyboardButton(text=compound_btn_text(c), callback_data=f"item:{c['id']}")]
         for c in items
     ]
-    buttons.append([InlineKeyboardButton(text="← Назад до фільтрів", callback_data="back_industries")])
+    buttons.append([InlineKeyboardButton(text="← Назад до категорій", callback_data="back_industries")])
 
     await callback.message.edit_text(
         f"<b>{title}</b> — знайдено {len(items)} мар.:",
@@ -359,7 +360,7 @@ async def show_filtered_compounds(callback: CallbackQuery) -> None:
         [InlineKeyboardButton(text=compound_btn_text(c), callback_data=f"item:{c['id']}")]
         for c in items
     ]
-    buttons.append([InlineKeyboardButton(text="← Назад до фільтрів", callback_data="back_industries")])
+    buttons.append([InlineKeyboardButton(text="← Назад до категорій", callback_data="back_industries")])
 
     await callback.message.edit_text(
         f"<b>{label}</b> — знайдено {len(items)} мар.:",
@@ -386,7 +387,7 @@ async def show_compound_card(callback: CallbackQuery) -> None:
             [InlineKeyboardButton(text="🧮 Розрахувати партію", callback_data=f"calc_start:{cid}")],
             [InlineKeyboardButton(text="📦 Замовити зразок (25 кг)", callback_data=f"order_sample:{cid}")],
             [InlineKeyboardButton(text="📄 Завантажити TDS (PDF)", callback_data=f"tds:{cid}")],
-            [InlineKeyboardButton(text="← Назад до фільтрів", callback_data="back_industries")],
+            [InlineKeyboardButton(text="← Назад до категорій", callback_data="back_industries")],
         ]
     )
     await callback.message.edit_text(
@@ -660,14 +661,89 @@ async def show_my_orders(message: Message, state: FSMContext) -> None:
         return
 
     text_blocks = ["<b>Ваші останні заявки:</b>\n"]
+    buttons = []
     for oid, otype, details, summary, created_at in rows:
         text_blocks.append(
             f"🔹 <b>Заявка №{oid}</b> ({created_at})\n"
             f"   {otype}: {details}\n"
             f"   Сума: <code>{summary}</code>"
         )
-    await message.answer("\n".join(text_blocks), parse_mode="HTML")
+        buttons.append([
+            InlineKeyboardButton(text=f"🔄 Повторити заявку №{oid}", callback_data=f"repeat_order:{oid}")
+        ])
 
+    await message.answer(
+        "\n".join(text_blocks),
+        reply_markup=InlineKeyboardMarkup(inline_keyboard=buttons),
+        parse_mode="HTML",
+    )
+
+@router.callback_query(F.data.startswith("repeat_order:"))
+async def repeat_existing_order(callback: CallbackQuery, bot: Bot) -> None:
+    oid_raw = callback.data.split(":", 1)[1]
+    if not oid_raw.isdigit():
+        await callback.answer("Некоректний номер заявки", show_alert=True)
+        return
+
+    row = get_order_by_id(int(oid_raw))
+    if not row or row[1] != callback.from_user.id:
+        await callback.answer("Заявку не знайдено", show_alert=True)
+        return
+
+    _, user_id, _, company, phone, order_type, details, total_summary, _ = row
+    new_id = add_order(
+        user_id=user_id,
+        username=callback.from_user.username,
+        company=company,
+        phone=phone,
+        order_type=f"Повтор: {order_type}",
+        details=details,
+        total_summary=total_summary,
+    )
+
+    await callback.message.answer(
+        f"✅ <b>Повторну заявку №{new_id} оформлено!</b>\n\n"
+        f"• <b>Підприємство:</b> {company}\n"
+        f"• <b>Телефон:</b> {phone}\n"
+        f"• <b>Склад:</b> {details}\n"
+        f"• <b>Орієнтовна сума:</b> {total_summary}\n\n"
+        f"Менеджер B2B-відділу вже отримав сповіщення.",
+        parse_mode="HTML",
+    )
+    await callback.answer("Заявку продубльовано")
+
+    if ADMIN_ID:
+        try:
+            await bot.send_message(
+                ADMIN_ID,
+                f"🔁 <b>Повторна B2B-заявка №{new_id}</b> (на основі №{oid_raw})\n"
+                f"<b>Клієнт:</b> {company} ({phone})\n"
+                f"<b>Деталі:</b> {details}\n"
+                f"<b>Сума:</b> {total_summary}",
+                parse_mode="HTML",
+            )
+        except Exception:
+            pass
+
+
+@router.message(Command("orders"))
+async def cmd_admin_orders(message: Message) -> None:
+    if not ADMIN_ID or message.from_user.id != ADMIN_ID:
+        return
+
+    rows = get_recent_orders(10)
+    if not rows:
+        await message.answer("У базі даних orders.db ще немає заявок.")
+        return
+
+    blocks = ["📋 <b>Останні заявки з бази SQLite (orders.db):</b>\n"]
+    for oid, username, company, phone, otype, details, summary, created_at in rows:
+        blocks.append(
+            f"🔹 <b>№{oid}</b> ({created_at}) — <b>{company}</b> ({phone}, @{username})\n"
+            f"   {otype}: {details}\n"
+            f"   Сума: <code>{summary}</code>"
+        )
+    await message.answer("\n".join(blocks), parse_mode="HTML")
 
 @router.message(F.text == "💶 Курс EUR (НБУ)")
 async def show_eur_rate(message: Message, state: FSMContext) -> None:
@@ -810,6 +886,30 @@ async def search_compounds_by_text(message: Message) -> None:
     query = (message.text or "").strip().lower()
     if len(query) < 2:
         await message.answer("Введіть щонайменше 2 символи для пошуку або скористайтеся кнопками меню.")
+        return
+
+    shore_match = re.fullmatch(r"(\d{2,3})(?:\s*shore\s*a?)?", query)
+    if shore_match and 35 <= int(shore_match.group(1)) <= 100:
+        target_shore = int(shore_match.group(1))
+        matches = [c for c in COMPOUNDS if abs(c["shoreA"] - target_shore) <= 5]
+        if not matches:
+            await message.answer(
+                f"Марок із твердістю <b>{target_shore} ±5 Shore A</b> не знайдено.\n"
+                f"Спробуйте інше значення (від 50 до 90) чи відкрийте <b>🧪 Підібрати сировину</b>.",
+                parse_mode="HTML",
+            )
+            return
+
+        matches.sort(key=lambda c: abs(c["shoreA"] - target_shore))
+        buttons = [
+            [InlineKeyboardButton(text=compound_btn_text(c), callback_data=f"item:{c['id']}")]
+            for c in matches[:10]
+        ]
+        await message.answer(
+            f"🎯 За твердістю <b>{target_shore} ±5 Shore A</b> знайдено {len(matches)} мар.:",
+            reply_markup=InlineKeyboardMarkup(inline_keyboard=buttons),
+            parse_mode="HTML",
+        )
         return
 
     matches = [
