@@ -764,7 +764,7 @@ const cartCountEl = $('#cartCount');
     if (packaging === 'bigbag-1000') {
       const bags = Math.ceil(totalKg / 1000);
       if ($('#resPacks')) $('#resPacks').textContent = `${bags} біг-бегів (по 1 000 кг)`;
-      if (packIconUse) packIconUse.setAttribute('href', 'assets/images/icons/sprite.svg#icon-bigbag-1000');
+      if (packIconUse) packIconUse.setAttribute('href', 'assets/images/icons/sprite.svg#icon-bigbag');
     } else {
       const sacks = Math.ceil(totalKg / 25);
       if ($('#resPacks')) $('#resPacks').textContent = `${sacks} мішків (по 25 кг)`;
@@ -776,8 +776,8 @@ const cartCountEl = $('#cartCount');
     let deliveryLabel = 'Самовивіз';
 
     if (deliveryType === 'pcc-transport') {
-      deliveryUah = totalKg >= 5000 ? 0 : Math.round(1500 + totalKg * 1.8);
-      deliveryLabel = deliveryUah === 0 ? 'Транспорт PCC (0 ₴ від 5 т)' : `Транспорт PCC (~${formatInt(deliveryUah)} ₴)`;
+      deliveryUah = totalKg >= 10000 ? 0 : Math.round(1500 + totalKg * 1.8);
+      deliveryLabel = deliveryUah === 0 ? 'Транспорт PCC (0 ₴ від 10 т)' : `Транспорт PCC (~${formatInt(deliveryUah)} ₴)`;
     } else if (deliveryType === 'logistics-partners') {
       deliveryUah = Math.max(800, Math.round(totalKg * 2.4));
       deliveryLabel = `Логістичні партнери (~${formatInt(deliveryUah)} ₴)`;
@@ -832,6 +832,57 @@ const cartCountEl = $('#cartCount');
     }
   });
 
+  const presetButtons = document.querySelectorAll('[data-preset-kg]');
+  presetButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const targetKg = Number(btn.dataset.presetKg);
+      const weightInput = $('#calcWeight');
+      const qtyInput = $('#calcQty');
+      const packSelect = $('#calcPackaging');
+      if (!weightInput || !qtyInput || !targetKg) return;
+
+      const weightGrams = Math.max(1, Number(weightInput.value) || 250);
+      qtyInput.value = String(Math.max(1, Math.round((targetKg * 1000) / weightGrams)));
+
+      if (packSelect) {
+        packSelect.value = targetKg >= 1000 ? 'bigbag-1000' : 'sack-25';
+      }
+
+      presetButtons.forEach((b) => {
+        b.classList.toggle('btn-primary', b === btn);
+        b.classList.toggle('btn-outline', b !== btn);
+      });
+
+      updateCalculator();
+    });
+  });
+
+  ['calcWeight', 'calcQty'].forEach((id) => {
+    document.getElementById(id)?.addEventListener('input', () => {
+      presetButtons.forEach((b) => {
+        b.classList.remove('btn-primary');
+        b.classList.add('btn-outline');
+      });
+    });
+  });
+
+  $('#copyAddressBtn')?.addEventListener('click', async () => {
+    const addressText =
+      'ТОВ «Падана Кемікал Компаундс» (PCC) — Виробництво та склад: 77422, Україна, Івано-Франківська обл., Тисменицький р-н, с. Ямниця, вул. Галицька, 58А';
+    try {
+      await navigator.clipboard.writeText(addressText);
+      const span = $('#copyAddressBtn span');
+      if (span) {
+        span.textContent = '✓ Адресу скопійовано';
+        setTimeout(() => {
+          span.textContent = 'Скопіювати адресу складу';
+        }, 2000);
+      }
+    } catch {
+      alert(addressText);
+    }
+  });
+
   /* Ініціалізація */
   async function init() {
     loadPersistedState();
@@ -849,6 +900,9 @@ const cartCountEl = $('#cartCount');
     populateCalculatorSelect();
     applyFilters();
     updateCalculator();
+    if (window.location.hash === '#calculator' && new URLSearchParams(window.location.search).has('compound')) {
+      $('#calculator')?.scrollIntoView({ behavior: 'smooth' });
+    }
     updateCompareUI();
     await initEurRate();
   }

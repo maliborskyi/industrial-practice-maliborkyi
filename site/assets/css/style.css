@@ -320,6 +320,19 @@ body {
     gap: 8px;
 }
 
+.calc-presets {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.calc-presets .btn-sm {
+    flex: 0 1 auto;
+    padding: 5px 12px;
+}
+
 /* Modal window */
 .modal-header {
     display: flex;
