@@ -246,7 +246,7 @@ body {
     border-bottom: 1px solid var(--surface);
 }
 
-/* Card TDS button & Empty state */
+/* Card Details button & Empty state */
 .tag-tds-btn {
     margin-left: auto;
     display: inline-flex;
@@ -975,4 +975,108 @@ dialog.pcc-dialog::backdrop {
 .nav-menu.is-open,
 dialog.pcc-dialog[open] {
     animation: fadeSlideDown 0.18s ease;
+}
+
+
+/* Terms of cooperation section (contacts.html) */
+.terms-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding-bottom: 16px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid var(--border);
+}
+
+.terms-head h2 {
+    font-size: 20px;
+    margin-bottom: 4px;
+}
+
+.about-box.terms-box {
+    display: block;
+}
+
+.terms-head p {
+    font-size: 13.5px;
+}
+
+.terms-badge {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--brand);
+    background: #eaf2f8;
+    border: 1px solid #c7dceb;
+    padding: 5px 10px;
+    border-radius: var(--radius);
+}
+
+.terms-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+}
+
+.term-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    transition: border-color 0.2s ease;
+}
+
+.term-card:hover {
+    border-color: var(--brand);
+}
+
+.term-top {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.term-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    flex-shrink: 0;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--brand);
+    background: #eaf2f8;
+    border: 1px solid #c7dceb;
+    border-radius: var(--radius);
+}
+
+.term-top h3 {
+    font-size: 16px;
+    line-height: 1.3;
+}
+
+.term-card p {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.5;
+}
+
+.term-meta {
+    margin-top: auto;
+    padding-top: 10px;
+    border-top: 1px dashed var(--border);
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--brand);
+}
+
+@media (min-width: 760px) {
+    .terms-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
 }
